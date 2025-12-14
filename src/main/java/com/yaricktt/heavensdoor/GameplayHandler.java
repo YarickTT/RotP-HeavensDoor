@@ -180,6 +180,11 @@ public class GameplayHandler {
                         }
                     }
                 }
+                if (owner != null) {
+                    if (owner.getHealth() <= owner.getMaxHealth() * 0.3F) {
+                        cap.removeEffects(tickingEntity);
+                    }
+                }
             }
 
             if (cap.hasPlayerTargetUUID()) {

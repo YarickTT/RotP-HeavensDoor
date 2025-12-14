@@ -10,21 +10,20 @@ import net.minecraft.potion.EffectInstance;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.fml.network.NetworkEvent;
 
-import java.util.Objects;
 import java.util.function.Supplier;
 
 public class TriggerApplyBlindnessPacket {
 
-    private final int targetEntityUUID;
+    private final int targetEntityId;
     private final int durationTicks;
 
     public TriggerApplyBlindnessPacket(int targetEntityId, int durationTicks) {
-        this.targetEntityUUID = targetEntityId;
+        this.targetEntityId = targetEntityId;
         this.durationTicks = durationTicks;
     }
 
     public static void encode(TriggerApplyBlindnessPacket msg, PacketBuffer buf) {
-        buf.writeInt(msg.targetEntityUUID);
+        buf.writeInt(msg.targetEntityId);
         buf.writeInt(msg.durationTicks);
     }
 
@@ -37,7 +36,7 @@ public class TriggerApplyBlindnessPacket {
             ServerPlayerEntity sender = ctx.get().getSender();
             if (sender == null) return;
             ServerWorld serverWorld = sender.getLevel();
-            Entity target = serverWorld.getEntity(msg.targetEntityUUID);
+            Entity target = serverWorld.getEntity(msg.targetEntityId);
             if (target instanceof LivingEntity) {
                 LivingEntity livingTarget = (LivingEntity) target;
                 if (msg.durationTicks > 0) {

@@ -1,5 +1,6 @@
 package com.yaricktt.heavensdoor.network;
 
+import com.github.standobyte.jojo.entity.stand.StandEntity;
 import com.yaricktt.heavensdoor.init.InitEffects;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -13,16 +14,16 @@ import java.util.function.Supplier;
 
 public class TriggerApplyKYSPacket {
 
-    private final int targetEntityUUID;
+    private final int targetEntityId;
     private final int durationTicks;
 
     public TriggerApplyKYSPacket(int targetEntityId, int durationTicks) {
-        this.targetEntityUUID = targetEntityId;
+        this.targetEntityId = targetEntityId;
         this.durationTicks = durationTicks;
     }
 
     public static void encode(TriggerApplyKYSPacket msg, PacketBuffer buf) {
-        buf.writeInt(msg.targetEntityUUID);
+        buf.writeInt(msg.targetEntityId);
         buf.writeInt(msg.durationTicks);
     }
 
@@ -35,8 +36,25 @@ public class TriggerApplyKYSPacket {
             ServerPlayerEntity sender = ctx.get().getSender();
             if (sender == null) return;
             ServerWorld serverWorld = sender.getLevel();
-            Entity target = serverWorld.getEntity(msg.targetEntityUUID);
-            if (target instanceof LivingEntity) {
+            Entity target = serverWorld.getEntity(msg.targetEntityId);
+
+            if (target instanceof StandEntity) {
+                StandEntity stand = (StandEntity) target;
+                LivingEntity user = stand.getUser();
+                if (msg.durationTicks > 0) {
+                    EffectInstance effectInstance = new EffectInstance(
+                            InitEffects.KYS_EFFECT.get(),
+                            msg.durationTicks,
+                            0,
+                            false,
+                            false,
+                            false
+                    );
+                    user.addEffect(effectInstance);
+                } else {
+                    user.removeEffect(InitEffects.KYS_EFFECT.get());
+                }
+            } else if (target instanceof LivingEntity) {
                 LivingEntity livingTarget = (LivingEntity) target;
                 if (msg.durationTicks > 0) {
                     EffectInstance effectInstance = new EffectInstance(

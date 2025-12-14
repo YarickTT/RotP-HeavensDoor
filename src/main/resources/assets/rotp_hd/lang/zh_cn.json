@@ -23,6 +23,7 @@
   "rotp_hd.page.player_name": "%s",
 
   "effect.rotp_hd.book_effect": "书页缠身",
+  "effect.rotp_hd.kys_effect": "自残中",
 
   "item.rotp_hd.page_item": "书页",
   "death.attack.self.harm": "%1$s被%1$s自杀而亡",

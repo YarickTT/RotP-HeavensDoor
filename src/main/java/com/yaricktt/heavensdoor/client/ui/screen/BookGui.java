@@ -202,81 +202,108 @@ public class BookGui extends Screen {
             return false;
         }
 
-        if (this.isMouseOverFbButton(mouseX, mouseY)) {
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-            World world = ClientUtil.getClientWorld();
-            Entity entity = world.getEntity(this.targetEntityId);
-            if (entity instanceof StandEntity) {
-                StandEntity stand = (StandEntity) entity;
-                AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(stand.getUser().getId()));
-            } else if (entity instanceof LivingEntity) {
-                AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(this.targetEntityId));
+        PlayerEntity user = minecraft.player;
+        IStandPower powerStand = IStandPower.getPlayerStandPower(user);
+
+        if (powerStand.getResolveLevel() >= 2) {
+            if (this.isMouseOverFbButton(mouseX, mouseY)) {
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                World world = ClientUtil.getClientWorld();
+                Entity entity = world.getEntity(this.targetEntityId);
+                if (entity instanceof StandEntity) {
+                    StandEntity stand = (StandEntity) entity;
+                    AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(stand.getUser().getId()));
+                } else if (entity instanceof LivingEntity) {
+                    AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(this.targetEntityId));
+                }
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
+                this.onClose();
+                return true;
             }
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
-            this.onClose();
-            return true;
         }
 
-        if (this.isMouseOverBlindnessActionButton(mouseX, mouseY)) {
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
-            boolean hasEffect = this.targetEntity.hasEffect(InitEffects.BLINDNESS_ENTITY_EFFECT.get());
-            if (hasEffect) {
-                AddonPackets.INSTANCE.sendToServer(new TriggerApplyBlindnessPacket(this.targetEntityId, 0));
-            } else {
-                AddonPackets.INSTANCE.sendToServer(new TriggerApplyBlindnessPacket(this.targetEntityId, 15 * 20));
+        if (powerStand.getResolveLevel() >= 3) {
+            if (this.isMouseOverBlindnessActionButton(mouseX, mouseY)) {
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
+                if (this.targetEntity instanceof StandEntity) {
+                    StandEntity stand = (StandEntity) this.targetEntity;
+                    boolean hasEffect = stand.getUser().hasEffect(InitEffects.BLINDNESS_ENTITY_EFFECT.get());
+                    if (hasEffect) {
+                        AddonPackets.INSTANCE.sendToServer(new TriggerApplyBlindnessPacket(stand.getUser().getId(), 0));
+                    } else {
+                        AddonPackets.INSTANCE.sendToServer(new TriggerApplyBlindnessPacket(stand.getUser().getId(), 15 * 20));
+                    }
+                } else {
+                    boolean hasEffect = this.targetEntity.hasEffect(InitEffects.BLINDNESS_ENTITY_EFFECT.get());
+                    if (hasEffect) {
+                        AddonPackets.INSTANCE.sendToServer(new TriggerApplyBlindnessPacket(this.targetEntityId, 0));
+                    } else {
+                        AddonPackets.INSTANCE.sendToServer(new TriggerApplyBlindnessPacket(this.targetEntityId, 15 * 20));
+                    }
+                }
+
+                this.onClose();
+                return true;
             }
-
-            this.onClose();
-            return true;
         }
 
-        if (this.isMouseOverFreezeButton(mouseX, mouseY)) {
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
-            AddonPackets.INSTANCE.sendToServer(new TriggerFreezePacket(this.targetEntityId, 60));
-            this.onClose();
-            return true;
-        }
-
-        if (this.isMouseOverCantAttackPlayerButton(mouseX, mouseY)) {
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-            World world = ClientUtil.getClientWorld();
-            Entity entity = world.getEntity(this.targetEntityId);
-            if (entity instanceof StandEntity) {
-                StandEntity stand = (StandEntity) entity;
-                this.minecraft.setScreen(new PlayerSelectionScreen(stand.getUser().getId()));
-            } else if (entity instanceof LivingEntity) {
-                this.minecraft.setScreen(new PlayerSelectionScreen(this.targetEntityId));
+        if (powerStand.getResolveLevel() >= 1) {
+            if (this.isMouseOverFreezeButton(mouseX, mouseY)) {
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
+                AddonPackets.INSTANCE.sendToServer(new TriggerFreezePacket(this.targetEntityId, 60));
+                this.onClose();
+                return true;
             }
-
-           // this.onClose();
-            return true;
         }
 
-        if (this.isMouseOverKYSButton(mouseX, mouseY)){
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
-            boolean hasEffect = this.targetEntity.hasEffect(InitEffects.KYS_EFFECT.get());
-            if (hasEffect) {
-                AddonPackets.INSTANCE.sendToServer(new TriggerApplyKYSPacket(this.targetEntityId, 0));
-            } else {
-                int duration = 9999 * 20;
-                AddonPackets.INSTANCE.sendToServer(new TriggerApplyKYSPacket(this.targetEntityId, duration));
+        if (powerStand.getResolveLevel() >= 3) {
+            if (this.isMouseOverCantAttackPlayerButton(mouseX, mouseY)) {
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                World world = ClientUtil.getClientWorld();
+                Entity entity = world.getEntity(this.targetEntityId);
+                if (entity instanceof StandEntity) {
+                    StandEntity stand = (StandEntity) entity;
+                    this.minecraft.setScreen(new PlayerSelectionScreen(stand.getUser().getId()));
+                } else if (entity instanceof LivingEntity) {
+                    this.minecraft.setScreen(new PlayerSelectionScreen(this.targetEntityId));
+                }
+
+                // this.onClose();
+                return true;
             }
-
-            this.onClose();
-            return true;
         }
 
-        if (this.isMouseOverBehaviorButton(mouseX, mouseY)) {
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
-            this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
-            AddonPackets.INSTANCE.sendToServer(new TriggerChangeBehaviorPacket(this.targetEntityId));
-            this.onClose();
-            return true;
+        if (powerStand.getResolveLevel() >= 4 && (user.hasEffect(ModStatusEffects.RESOLVE.get()) || this.targetEntity.hasEffect(InitEffects.KYS_EFFECT.get() ))) {
+            if (this.isMouseOverKYSButton(mouseX, mouseY)) {
+
+                if (!this.targetEntity.hasEffect(InitEffects.KYS_EFFECT.get())) {
+                    if (user.hasEffect(ModStatusEffects.RESOLVE.get())) {
+                        AddonPackets.INSTANCE.sendToServer(new TriggerApplyKYSPacket(this.targetEntityId, 9999 * 20));
+                    }
+                } else {
+                    AddonPackets.INSTANCE.sendToServer(new TriggerApplyKYSPacket(this.targetEntityId, 0));
+                }
+
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
+                this.onClose();
+            }
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+
+
+        if (powerStand.getResolveLevel() >= 4) {
+            if (this.isMouseOverBehaviorButton(mouseX, mouseY)) {
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                this.minecraft.getSoundManager().play(SimpleSound.forUI(InitSounds.HEAVENS_DOOR_WRITE_COMMAND.get(), 1.0F));
+                AddonPackets.INSTANCE.sendToServer(new TriggerChangeBehaviorPacket(this.targetEntityId));
+                this.onClose();
+                return true;
+            }
+            return super.mouseClicked(mouseX, mouseY, button);
+        }
+        return false;
     }
 
     private void renderPlayerFace(MatrixStack matrixStack, int x, int y, int size, PlayerEntity player) {
