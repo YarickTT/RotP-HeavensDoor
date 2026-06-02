@@ -63,5 +63,6 @@
   "gui.rotp_hd.text.owner.none": "Usuário: Nenhum",
   "gui.rotp_hd.text.master.none": "Usuário: Nenhum",
   "gui.rotp_hd.text.unknown_stand": "Stand Desconhecido",
-  "gui.rotp_hd.text.unknown_power": "Poder Desconhecido"
+  "gui.rotp_hd.text.unknown_power": "Poder Desconhecido",
+  "jojo.rps.cheat.rotp_hd.heavens_door": "Leia o jogador"
 }

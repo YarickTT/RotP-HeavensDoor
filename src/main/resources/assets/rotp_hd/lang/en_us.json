@@ -24,6 +24,16 @@
 
   "effect.rotp_hd.book_effect": "Book",
   "effect.rotp_hd.kys_effect": "Kill Yourself!",
+  "effect.rotp_hd.forgot_attack": "Forgot attack",
+  "effect.rotp_hd.forgot_second_hand":"Forgot second hand",
+  "effect.rotp_hd.forgot_swim": "Forgot swim",
+  "effect.rotp_hd.forgot_run":"Forgot run",
+  "effect.rotp_hd.forgot_jump": "Forgot jump",
+  "effect.rotp_hd.forgot_break": "Forgot break",
+  "effect.rotp_hd.forgot_craft":"Forgot craft",
+  "effect.rotp_hd.forgot_stand": "Forgot stand",
+  "effect.rotp_hd.forgot_containers":"Forgot containers",
+  "effect.rotp_hd.forgot_shift": "Forgot shift",
 
   "item.rotp_hd.page_item": "Page",
   "death.attack.self.harm": "%1$s was killed by %1$s",
@@ -63,6 +73,8 @@
   "gui.rotp_hd.text.owner.none": "Owner: None",
   "gui.rotp_hd.text.master.none": "Master: None",
   "gui.rotp_hd.text.unknown_stand": "Unknown Stand",
-  "gui.rotp_hd.text.unknown_power": "Unknown Power"
+  "gui.rotp_hd.text.unknown_power": "Unknown Power",
+
+  "jojo.rps.cheat.rotp_hd.heavens_door": "Read Player"
 }
 

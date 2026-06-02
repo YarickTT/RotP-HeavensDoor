@@ -63,5 +63,6 @@
   "gui.rotp_hd.text.owner.none": "所有者：无",
   "gui.rotp_hd.text.master.none": "主人：无",
   "gui.rotp_hd.text.unknown_stand": "未知替身",
-  "gui.rotp_hd.text.unknown_power": "未知能力"
+  "gui.rotp_hd.text.unknown_power": "未知能力",
+  "jojo.rps.cheat.rotp_hd.heavens_door": "读懂敌人"
 }

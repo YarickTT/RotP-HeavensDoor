@@ -66,6 +66,7 @@ public class ReturnPages extends StandEntityAction {
                 });
                 break;
             }
+            userPower.getResolveCounter().setResolveValue(userPower.getResolve() - userPower.getMaxResolve() * 0.008f, 10);
         }
     }
 }

@@ -45,11 +45,12 @@ public class InitStands {
 
     public static final RegistryObject<Punch> HEAVENS_DOOR_PUNCH = ACTIONS.register("heavens_door_turn_into_a_book",
             () -> new Punch(new StandEntityLightAttack.Builder()
-                    .punchSound(InitSounds.HEAVENS_DOOR_PUNCH_LIGHT)
+                    .shout(InitSounds.HEAVENS_DOOR_PUNCH_LIGHT)
                     .staminaCost(100)));
 
     public static final RegistryObject<RemoveBook> HEAVENS_DOOR_REMOVE_BOOK = ACTIONS.register("heavens_door_remove_book",
             () -> new RemoveBook(new StandEntityHeavyAttack.Builder()
+                    .staminaCost(0)
                     .shiftVariationOf(HEAVENS_DOOR_PUNCH)
                     .shiftVariationOf(HEAVENS_DOOR_BARRAGE)
                     .setFinisherVariation(HEAVENS_DOOR_FINISHER_PUNCH)

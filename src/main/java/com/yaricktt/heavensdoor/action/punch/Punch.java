@@ -3,11 +3,11 @@ package com.yaricktt.heavensdoor.action.punch;
 import com.github.standobyte.jojo.action.stand.StandEntityLightAttack;
 import com.github.standobyte.jojo.action.stand.punch.StandEntityPunch;
 import com.github.standobyte.jojo.entity.stand.StandEntity;
+import com.github.standobyte.jojo.power.impl.stand.IStandPower;
 import com.github.standobyte.jojo.util.mc.damage.StandEntityDamageSource;
-import com.yaricktt.heavensdoor.init.InitEffects;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.potion.EffectInstance;
+
+import java.util.Objects;
 
 public class Punch extends StandEntityLightAttack {
         public Punch(StandEntityLightAttack.Builder builder){

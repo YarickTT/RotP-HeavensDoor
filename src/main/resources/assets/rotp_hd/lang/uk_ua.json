@@ -63,5 +63,6 @@
   "gui.rotp_hd.text.owner.none": "Господарь: Відсутній",
   "gui.rotp_hd.text.master.none": "Володарь: Відсутній",
   "gui.rotp_hd.text.unknown_stand": "Невідомий Станд",
-  "gui.rotp_hd.text.unknown_power": "Невідома Сила"
+  "gui.rotp_hd.text.unknown_power": "Невідома Сила",
+  "jojo.rps.cheat.rotp_hd.heavens_door": "Прочитати гравця"
 }

@@ -8,6 +8,7 @@
     "MobEntityMixin",
     "PlayerEntityMixin",
     "PowerBaseImplMixin",
+    "RockPaperScissorsGameMixin",
     "ServerPlayerEntityMixin",
     "StandActionMixin",
     "StandEntityActionMixin",

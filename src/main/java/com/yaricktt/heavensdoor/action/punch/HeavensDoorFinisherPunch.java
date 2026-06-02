@@ -13,6 +13,7 @@ import com.yaricktt.heavensdoor.network.*;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 
+import java.util.Objects;
 import java.util.Random;
 
 public class HeavensDoorFinisherPunch extends StandEntityHeavyAttack {
@@ -41,12 +42,11 @@ public class HeavensDoorFinisherPunch extends StandEntityHeavyAttack {
                 int entityId = target.getId();
                 Random random = stand.level.getRandom();
                 int command = random.nextInt(3);
-                System.out.println("Random: " + command);
                 switch (command) {
                     case 0:
                         if (target instanceof StandEntity) {
                             StandEntity targetStand = (StandEntity) target;
-                            AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(targetStand.getUser().getId()));
+                            AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(Objects.requireNonNull(targetStand.getUser()).getId()));
                             AddonPackets.INSTANCE.sendToServer(new TriggerBookPacket(entityId, 0));
                         } else if (target instanceof LivingEntity) {
                             AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(entityId));
@@ -62,7 +62,7 @@ public class HeavensDoorFinisherPunch extends StandEntityHeavyAttack {
                         if (targetEntity.hasEffect(InitEffects.BLINDNESS_ENTITY_EFFECT.get())) {
                             if (target instanceof StandEntity) {
                                 StandEntity targetStand = (StandEntity) target;
-                                AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(targetStand.getUser().getId()));
+                                AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(Objects.requireNonNull(targetStand.getUser()).getId()));
                                 AddonPackets.INSTANCE.sendToServer(new TriggerBookPacket(targetStand.getUser().getId(), 0));
                             } else if (target instanceof LivingEntity) {
                                 AddonPackets.INSTANCE.sendToServer(new TriggerFlyBackwardsPacket(entityId));
@@ -76,7 +76,10 @@ public class HeavensDoorFinisherPunch extends StandEntityHeavyAttack {
                 }
             }
         }
-
+        if (!stand.level.isClientSide) {
+            IStandPower userPower = stand.getUserPower();
+            Objects.requireNonNull(userPower).getResolveCounter().addResolveValue(userPower.getMaxResolve() * 0.008f, userPower.getUser());
+        }
         return super.punchEntity(stand, target, dmgSource)
                 .addKnockback(0.05F + stand.getLastHeavyFinisherValue())
                 .knockbackXRot(0.01F)

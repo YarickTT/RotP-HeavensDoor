@@ -64,5 +64,7 @@
   "message.rotp_hd.forgot_stand": "Ты забыл о Стенде",
   "gui.rotp_hd.player_selection.title": "Не можешь бить...",
   "gui.rotp_hd.text.itsstand": "Это Стенд",
-  "gui.rotp_hd.text.itsplayer": "Это Игрок"
+  "gui.rotp_hd.text.itsplayer": "Это Игрок",
+
+  "jojo.rps.cheat.rotp_hd.heavens_door": "Прочитать игрока"
 }

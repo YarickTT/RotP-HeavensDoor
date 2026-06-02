@@ -159,41 +159,55 @@ public class GameplayHandler {
                 // int effectLevel = IStandPower.getStandPowerOptional(victim).map(IStandPower::hasPower).orElse(false) || INonStandPower.getNonStandPowerOptional(victim).map(INonStandPower::hasPower).orElse(false) ? 1 : 2;
                 // victim.addEffect(new EffectInstance(InitEffects.BOOK.get(), 600, effectLevel, false, false));
             }
+            if (!stand.level.isClientSide) {
+                IStandPower userPower = stand.getUserPower();
+                Objects.requireNonNull(userPower).getResolveCounter().addResolveValue(userPower.getMaxResolve() * 0.003f * event.getAmount(), userPower.getUser());
+            }
         }
     }
 
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingUpdateEvent event) {
         LivingEntity tickingEntity = event.getEntityLiving();
-        if (tickingEntity.level.isClientSide || tickingEntity.tickCount % 20 != 0) return;
-        tickingEntity.getCapability(LivingUtilCapProvider.CAPABILITY).ifPresent((LivingUtilCap cap) -> {
-            if (cap.hasOwner()) {
-                PlayerEntity owner = tickingEntity.level.getPlayerByUUID(cap.getOwnerUUID());
-                if (owner == null || !owner.isAlive()) {
-                    cap.setOwnerUUID(null);
-                    if (tickingEntity instanceof LivingEntity) {
-                        if (tickingEntity.hasEffect(InitEffects.BOOK.get())) {
-                            tickingEntity.removeEffect(InitEffects.BOOK.get());
-                        }
-                        if (tickingEntity.hasEffect(InitEffects.KYS_EFFECT.get())) {
-                            tickingEntity.removeEffect(InitEffects.KYS_EFFECT.get());
+        if (!tickingEntity.level.isClientSide) {
+            tickingEntity.getCapability(LivingUtilCapProvider.CAPABILITY).ifPresent((LivingUtilCap cap) -> {
+                if (cap.hasOwner()) {
+                    PlayerEntity owner = tickingEntity.level.getPlayerByUUID(cap.getOwnerUUID());
+                    if (tickingEntity.tickCount % 5 != 0) {
+                        if (owner != null) {
+                            IStandPower standPower = IStandPower.getPlayerStandPower(owner);
+                            if (tickingEntity.hasEffect(InitEffects.BOOK.get())) {
+                                standPower.consumeStamina(1);
+                            }
+                            if (owner.getHealth() <= owner.getMaxHealth() * 0.3F || standPower.getStamina() < standPower.getMaxStamina() * 0.3) {
+                                cap.removeEffects(tickingEntity);
+                            }
                         }
                     }
-                }
-                if (owner != null) {
-                    if (owner.getHealth() <= owner.getMaxHealth() * 0.3F) {
-                        cap.removeEffects(tickingEntity);
-                    }
-                }
-            }
 
-            if (cap.hasPlayerTargetUUID()) {
-                PlayerEntity ptarget = tickingEntity.level.getPlayerByUUID(cap.getPlayerTargetUUID());
-                if (ptarget == null || !ptarget.isAlive() || !tickingEntity.isAlive()) {
-                    cap.setPlayerTargetUUID(null);
+                    if (tickingEntity.tickCount % 10 != 0) {
+                        if (owner == null || !owner.isAlive()) {
+                            cap.setOwnerUUID(null);
+                            cap.setPlayerTargetUUID(null);
+                            if (tickingEntity instanceof LivingEntity) {
+                                if (tickingEntity.hasEffect(InitEffects.BOOK.get())) {
+                                    tickingEntity.removeEffect(InitEffects.BOOK.get());
+                                }
+                                if (tickingEntity.hasEffect(InitEffects.KYS_EFFECT.get())) {
+                                    tickingEntity.removeEffect(InitEffects.KYS_EFFECT.get());
+                                }
+                            }
+                        }
+                    }
                 }
-            }
-        });
+                if (cap.hasPlayerTargetUUID()) {
+                    PlayerEntity ptarget = tickingEntity.level.getPlayerByUUID(cap.getPlayerTargetUUID());
+                    if (ptarget == null || !ptarget.isAlive() || !tickingEntity.isAlive()) {
+                        cap.setPlayerTargetUUID(null);
+                    }
+                }
+            });
+        }
     }
 
     private static final Map<UUID, Boolean> entityInvisibility = new HashMap<>();
@@ -373,9 +387,10 @@ public class GameplayHandler {
 
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase == TickEvent.Phase.START && !event.player.level.isClientSide && event.player.hasEffect(InitEffects.FORGOT_SHIFTING.get()) && event.player.isCrouching()) {
-            event.player.setSprinting(false);
-            event.player.setShiftKeyDown(false);
+        PlayerEntity player = event.player;
+        if (event.phase == TickEvent.Phase.START && !player.level.isClientSide && player.hasEffect(InitEffects.FORGOT_SHIFTING.get()) && player.isCrouching()) {
+            player.setSprinting(false);
+            player.setShiftKeyDown(false);
         }
     }
 
