@@ -23,7 +23,7 @@ public class MeleeAttackGoalForPeaceful extends Goal {
     private int ticksUntilNextAttack;
     private long lastCanUseCheck;
     private int failedPathFindingPenalty = 0;
-    private boolean canPenalize = false;
+    private final boolean canPenalize = false;
 
     public MeleeAttackGoalForPeaceful(MobEntity creature, double speedIn, boolean useLongMemory) {
         this.attacker = creature;

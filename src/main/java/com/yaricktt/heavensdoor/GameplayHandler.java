@@ -1,9 +1,9 @@
 package com.yaricktt.heavensdoor;
 
-import com.github.standobyte.jojo.entity.mob.StandUserDummyEntity;
 import com.github.standobyte.jojo.entity.stand.StandEntity;
 import com.github.standobyte.jojo.power.impl.nonstand.INonStandPower;
 import com.github.standobyte.jojo.power.impl.stand.IStandPower;
+import com.github.standobyte.jojo.power.impl.stand.ResolveCounter;
 import com.yaricktt.heavensdoor.capability.entity.LivingUtilCap;
 import com.yaricktt.heavensdoor.capability.entity.LivingUtilCapProvider;
 import com.yaricktt.heavensdoor.entity.HeavensDoorEntity;
@@ -80,16 +80,18 @@ public class GameplayHandler {
         if (attacker instanceof StandEntity) {
             StandEntity stand = (StandEntity) attacker;
             LivingEntity standOwner = stand.getUser();
-            if (standOwner != null || standOwner instanceof StandUserDummyEntity) {
+            if (standOwner != null) {
                 standOwner.getCapability(LivingUtilCapProvider.CAPABILITY).ifPresent(cap -> {
-                    if (cap.getPlayerTargetUUID() != null && cap.getPlayerTargetUUID().equals(victim.getUUID())) {
+                    if (cap.getPlayerTargetUUID() != null && cap.getPlayerTargetUUID().equals(
+                            victim instanceof StandEntity ? ((StandEntity) victim).getUser().getUUID() : victim.getUUID())) {
                         event.setCanceled(true);
                     }
                 });
             }
         } else {
             attacker.getCapability(LivingUtilCapProvider.CAPABILITY).ifPresent(cap -> {
-                if (cap.getPlayerTargetUUID() != null && cap.getPlayerTargetUUID().equals(victim.getUUID())) {
+                if (cap.getPlayerTargetUUID() != null && cap.getPlayerTargetUUID().equals(
+                        victim instanceof StandEntity ? ((StandEntity) victim).getUser().getUUID() : victim.getUUID())) {
                     event.setCanceled(true);
                 }
             });
@@ -97,7 +99,7 @@ public class GameplayHandler {
         if (attacker instanceof StandEntity) {
             StandEntity stand = (StandEntity) attacker;
             LivingEntity standOwner = stand.getUser();
-            if (standOwner != null || standOwner instanceof StandUserDummyEntity) {
+            if (standOwner != null) {
                 if (standOwner.hasEffect(InitEffects.FORGOT_ATTACK.get())) {
                     event.setCanceled(true);
                 }
@@ -163,7 +165,8 @@ public class GameplayHandler {
             }
             if (!stand.level.isClientSide) {
                 IStandPower userPower = stand.getUserPower();
-                Objects.requireNonNull(userPower).getResolveCounter().addResolveValue(userPower.getMaxResolve() * 0.003f * event.getAmount(), userPower.getUser());
+                if (ResolveCounter.attackingTargetGivesResolve(userPower.getUser()))
+                    Objects.requireNonNull(userPower).getResolveCounter().addResolveValue(20 * event.getAmount(), userPower.getUser());
             }
         }
     }

@@ -127,7 +127,10 @@ public class LivingUtilCap {
         if (pages < 4) target.removeEffect(InitEffects.FORGOT_JUMPING.get());
         if (pages < 3) target.removeEffect(InitEffects.FORGOT_RUNNING.get());
         if (pages < 2) target.removeEffect(InitEffects.FORGOT_SWIMMING.get());
-        if (pages < 1) target.removeEffect(InitEffects.FORGOT_SECOND_HAND.get());
+        if (pages < 1) {
+            target.removeEffect(InitEffects.FORGOT_SECOND_HAND.get());
+            if (target.hasEffect(InitEffects.BOOK.get())) target.removeEffect(InitEffects.BOOK.get());
+        }
 
         AddonPackets.INSTANCE.send(
                 PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> target),
@@ -182,8 +185,8 @@ public class LivingUtilCap {
         nbt.putInt("PageCount", this.pageCount);
         nbt.putString("OriginBehavior", this.originalBehavior != null ? this.originalBehavior.name() : "");
         nbt.putString("CurrentBehavior", this.currentBehavior != null ? this.currentBehavior.name() : "");
-        nbt.putUUID("HDOwner", ownerUUID != null ? ownerUUID : UUID.fromString("9e45bde6-8cf9-461e-ade7-4b54acb1a153"));
-        nbt.putUUID("PlayerTarget", this.PlayerTargetUUID != null ? this.PlayerTargetUUID : UUID.fromString("9e45bde6-8cf9-461e-ade7-4b54acb1a153"));
+        nbt.putUUID("HDOwner", ownerUUID != null ? ownerUUID : UUID.fromString("9e45bde6-8cf9-461e-ade7-4b54acb1a152"));
+        nbt.putUUID("PlayerTarget", this.PlayerTargetUUID != null ? this.PlayerTargetUUID : UUID.fromString("9e45bde6-8cf9-461e-ade7-4b54acb1a154"));
         nbt.putUUID("ForbiddenAttackTarget", this.PlayerTargetUUID != null ? this.PlayerTargetUUID : UUID.fromString("9e45bde6-8cf9-461e-ade7-4b54acb1a153"));
         nbt.putBoolean("CannotAttackOwner", this.hasOwner() && this.cannotAttackOwner);
         return nbt;

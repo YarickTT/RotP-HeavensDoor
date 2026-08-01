@@ -23,8 +23,10 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.world.World;
 
+import java.util.Objects;
+
 public class TearOutAPage extends StandEntityAction {
-    public TearOutAPage(StandEntityAction.Builder builder) {
+    public TearOutAPage(Builder builder) {
         super(builder);
     }
     public static final StandPose TEAR_OUT_A_PAGE = new StandPose("tearPage");
@@ -57,45 +59,31 @@ public class TearOutAPage extends StandEntityAction {
             ActionTarget t = task.getTarget();
             LivingEntity user = userPower.getUser();
             Entity entityTarget = t.getEntity();
+            LivingEntity target;
             if (entityTarget instanceof StandEntity) {
-                LivingEntity target = ((StandEntity) entityTarget).getUser();
-                if (world.getServer() != null && target != null) {
-                    PageTrackerMap.get(world.getServer()).reviveTarget(target.getUUID());
-                }
-                target.getCapability(LivingUtilCapProvider.CAPABILITY).ifPresent(cap -> {
-                    int pageCount = cap.getPageCount();
-
-                    if (pageCount >= 10 || target.getMaxHealth() <= 1.0F || !target.hasEffect(InitEffects.BOOK.get()))
-                        return;
-
-                    int newPageCount = cap.getPageCount() + 1;
-                    cap.updatePageCount(newPageCount, target);
-                    cap.addForgotEffect(target);
-
-                    ItemStack page = PageItem.withTargetAndCreator(new ItemStack(InitItems.PAGE.get()), target, user);
-                    MCUtil.giveItemTo(user, page, false);
-                });
+                target = ((StandEntity) entityTarget).getUser();
             } else if (entityTarget instanceof LivingEntity) {
-                LivingEntity target = (LivingEntity) entityTarget;
-                if (world.getServer() != null && target != null) {
-                    PageTrackerMap.get(world.getServer()).reviveTarget(target.getUUID());
-                }
-
-                target.getCapability(LivingUtilCapProvider.CAPABILITY).ifPresent(cap -> {
-                    int pageCount = cap.getPageCount();
-
-                    if (pageCount >= 10 || target.getMaxHealth() <= 1.0F || !target.hasEffect(InitEffects.BOOK.get()))
-                        return;
-
-                    int newPageCount = cap.getPageCount() + 1;
-                    cap.updatePageCount(newPageCount, target);
-                    cap.addForgotEffect(target);
-
-                    ItemStack page = PageItem.withTargetAndCreator(new ItemStack(InitItems.PAGE.get()), target, user);
-                    MCUtil.giveItemTo(user, page, false);
-                });
+                target = (LivingEntity) entityTarget;
+            } else {
+                target = null;
             }
-            userPower.getResolveCounter().addResolveValue(userPower.getMaxResolve() * 0.005f, userPower.getUser());
+
+            if (world.getServer() != null && target != null) {
+                PageTrackerMap.get(world.getServer()).reviveTarget(target.getUUID());
+            }
+            target.getCapability(LivingUtilCapProvider.CAPABILITY).ifPresent(cap -> {
+                int pageCount = cap.getPageCount();
+                if (pageCount >= 10 || target.getMaxHealth() <= 1.0F || !target.hasEffect(InitEffects.BOOK.get()))
+                    return;
+
+                int newPageCount = cap.getPageCount() + 1;
+                cap.updatePageCount(newPageCount, target);
+                cap.addForgotEffect(target);
+
+                ItemStack page = PageItem.withTargetAndCreator(new ItemStack(InitItems.PAGE.get()), target, user);
+                MCUtil.giveItemTo(user, page, false);
+            });
+            userPower.getResolveCounter().addResolveValue(25, userPower.getUser());
         }
     }
 

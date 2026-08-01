@@ -6,7 +6,6 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.yaricktt.heavensdoor.RotpHDAddon;
 import com.yaricktt.heavensdoor.init.InitEffects;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.AbstractClientPlayerEntity;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
 import net.minecraft.client.renderer.RenderType;
@@ -100,7 +99,7 @@ public class BookLayer<T extends LivingEntity, M extends EntityModel<T>> extends
     });
 
 
-    private static enum TextureSize {
+    private enum TextureSize {
         _64x32(6, 5),
         _64x64(6, 6),
         _128x64(7, 6),
@@ -111,7 +110,7 @@ public class BookLayer<T extends LivingEntity, M extends EntityModel<T>> extends
         private final int widthLog2;
         private final int heightLog2;
 
-        private TextureSize(int widthLog2, int heightLog2) {
+        TextureSize(int widthLog2, int heightLog2) {
             this.widthLog2 = widthLog2;
             this.heightLog2 = heightLog2;
         }

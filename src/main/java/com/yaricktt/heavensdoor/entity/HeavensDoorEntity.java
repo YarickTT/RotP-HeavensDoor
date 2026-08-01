@@ -13,8 +13,8 @@ public class HeavensDoorEntity extends StandEntity {
         unsummonOffset = getDefaultOffsetFromUser().copy();
     }
 
-    private StandRelativeOffset offsetDefault = StandRelativeOffset.withYOffset(-0.5, 0.75, -0.65);
-    private StandRelativeOffset offsetDefaultArmsOnly = StandRelativeOffset.withYOffset(0, 0.35, 0.15);
+    private final StandRelativeOffset offsetDefault = StandRelativeOffset.withYOffset(-0.5, 0.75, -0.65);
+    private final StandRelativeOffset offsetDefaultArmsOnly = StandRelativeOffset.withYOffset(0, 0.35, 0.15);
 
     public StandRelativeOffset getDefaultOffsetFromUser() {
         return isArmsOnlyMode() ? offsetDefaultArmsOnly : offsetDefault;

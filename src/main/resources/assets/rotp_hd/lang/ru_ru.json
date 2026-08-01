@@ -12,6 +12,9 @@
   "action.rotp_hd.heavens_door_tear_out_a_page": "Вырвать страницу",
   "action.rotp_hd.heavens_door_turn_into_a_book": "Превратить в книгу",
 
+  "rotp_hd.rohan_summon": "Heaven's Door",
+  "rotp_hd.heavens_door_write_command": "Heaven's Door что-то написал",
+
   "death.attack.self.harm": "%1$s был убит %1$s",
 
   "effect.rotp_hd.book_effect": "Книга",
@@ -66,5 +69,15 @@
   "gui.rotp_hd.text.itsstand": "Это Стенд",
   "gui.rotp_hd.text.itsplayer": "Это Игрок",
 
-  "jojo.rps.cheat.rotp_hd.heavens_door": "Прочитать игрока"
+  "jojo.rps.cheat.rotp_hd.heavens_door": "Прочитать игрока",
+  "effect.rotp_hd.forgot_attack": "Forgot attack",
+  "effect.rotp_hd.forgot_second_hand": "Forgot second hand",
+  "effect.rotp_hd.forgot_swim": "Forgot swim",
+  "effect.rotp_hd.forgot_run": "Forgot run",
+  "effect.rotp_hd.forgot_jump": "Forgot jump",
+  "effect.rotp_hd.forgot_break": "Forgot break",
+  "effect.rotp_hd.forgot_craft": "Forgot craft",
+  "effect.rotp_hd.forgot_stand": "Forgot stand",
+  "effect.rotp_hd.forgot_containers": "Forgot containers",
+  "effect.rotp_hd.forgot_shift": "Forgot shift"
 }

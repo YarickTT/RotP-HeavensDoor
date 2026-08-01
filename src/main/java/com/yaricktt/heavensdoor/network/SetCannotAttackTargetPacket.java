@@ -1,16 +1,13 @@
 package com.yaricktt.heavensdoor.network;
 
-import com.yaricktt.heavensdoor.RotpHDAddon;
 import com.yaricktt.heavensdoor.capability.entity.LivingUtilCapProvider;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.world.server.ServerWorld;
-import net.minecraftforge.fml.Logging;
 import net.minecraftforge.fml.network.NetworkEvent;
 
-import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Supplier;
 
@@ -44,10 +41,8 @@ public class SetCannotAttackTargetPacket {
                 livingTarget.getCapability(LivingUtilCapProvider.CAPABILITY).ifPresent(cap -> {
                     if (cap.getPlayerTargetUUID() != null && cap.getPlayerTargetUUID().toString().equals(msg.selectedPlayerUUID.toString())) {
                         cap.setPlayerTargetUUID(UUID.randomUUID());
-                        RotpHDAddon.LOGGER.debug("{} == {}", cap.getPlayerTargetUUID(), msg.selectedPlayerUUID);
                     } else {
                         cap.setPlayerTargetUUID(msg.selectedPlayerUUID);
-                        RotpHDAddon.LOGGER.debug("!!!!!!{} != {}", cap.getPlayerTargetUUID(), msg.selectedPlayerUUID);
                     }
                 });
             }

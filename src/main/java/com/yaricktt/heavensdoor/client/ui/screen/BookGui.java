@@ -83,7 +83,7 @@ public class BookGui extends Screen {
     private int KYSButtonHeight;
     private boolean isKYSButtonHovered = false;
 
-    private static final ITextComponent BEGAVIOR_TEXT = new TranslationTextComponent("gui.rotp_hd.command.behavior");
+    private static final ITextComponent BEHAVIOR_TEXT = new TranslationTextComponent("gui.rotp_hd.command.behavior");
     private int behaviorButtonX;
     private int behaviorButtonY;
     private int behaviorButtonWidth;
@@ -141,7 +141,7 @@ public class BookGui extends Screen {
 
         this.behaviorButtonX = guiLeft + 13;
         this.behaviorButtonY = this.KYSButtonY + this.KYSButtonHeight - 5;
-        this.behaviorButtonWidth = this.font.width(BEGAVIOR_TEXT);
+        this.behaviorButtonWidth = this.font.width(BEHAVIOR_TEXT);
         this.behaviorButtonHeight = this.font.lineHeight;
     }
 
@@ -683,7 +683,7 @@ public class BookGui extends Screen {
                     && !(this.targetEntity instanceof PlayerEntity) && !(this.targetEntity instanceof StandEntity)) {
                 this.isBehaviorButtonHovered = isMouseOverBehaviorButton(mouseX, mouseY);
                 int TextButtonColor = this.isBehaviorButtonHovered ? TEXT_COLOR_HOVER : TEXT_COLOR_NORMAL;
-                this.font.draw(matrixStack, BEGAVIOR_TEXT, this.behaviorButtonX, this.behaviorButtonY, TextButtonColor);
+                this.font.draw(matrixStack, BEHAVIOR_TEXT, this.behaviorButtonX, this.behaviorButtonY, TextButtonColor);
             } else if (this.targetEntity instanceof PlayerEntity) {
                 this.font.draw(matrixStack, ITSPLAYER, this.behaviorButtonX, this.behaviorButtonY, 0x505050);
             }  else if (this.targetEntity instanceof StandEntity) {

@@ -12,6 +12,9 @@
   "action.rotp_hd.heavens_door_open_book": "Open book",
   "action.rotp_hd.heavens_door_return_pages": "Return pages",
 
+  "rotp_hd.rohan_summon": "Heaven's Door",
+  "rotp_hd.heavens_door_write_command": "Heaven's Door wrote something",
+
   "jojo.message.action_condition.no_book":"This entity is not a Book.",
   "jojo.message.action_condition.10_page":"Too many pages.",
   "jojo.message.action_condition.too_far":"This entity is too far away.",

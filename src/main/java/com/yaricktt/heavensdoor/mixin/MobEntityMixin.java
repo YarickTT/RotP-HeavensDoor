@@ -69,7 +69,8 @@ public abstract class MobEntityMixin {
                         .min(Comparator.comparingDouble(e -> mob.distanceToSqr(e)))
                         .orElse(null);
 
-                if (entity != null && entity != mob && !(mob instanceof AmbientEntity)) {
+                if (entity != null && entity != mob && !(mob instanceof AmbientEntity)
+                        && !(target instanceof StandEntity) && !(target instanceof PlayerEntity && ((PlayerEntity) target).abilities.instabuild)) {
                     mob.setTarget(entity);
                 //    mob.targetSelector.addGoal(2, new MeleeAttackGoalForPeaceful((CreatureEntity) mob, 1.0, false));
                 }
@@ -82,8 +83,7 @@ public abstract class MobEntityMixin {
     private void onCanAttack(LivingEntity target, CallbackInfoReturnable<Boolean> cir) {
         MobEntity mob = (MobEntity) (Object) this;
         if (mob.level.isClientSide()) return;
-        if (target instanceof StandEntity || (target instanceof PlayerEntity && ((PlayerEntity) target).abilities.instabuild)
-                || rotP_HeavensDoor$targetIsTooClose(mob, target)) {
+        if (rotP_HeavensDoor$targetIsTooClose(mob, target)) {
             cir.setReturnValue(false);
         }
 
@@ -99,8 +99,7 @@ public abstract class MobEntityMixin {
         if (target == null) return;
         MobEntity mob = (MobEntity) (Object) this;
         if (mob.level.isClientSide()) return;
-        if (target instanceof StandEntity || (target instanceof PlayerEntity && ((PlayerEntity) target).abilities.instabuild)
-                || rotP_HeavensDoor$targetIsTooClose(mob, target)) {
+        if (rotP_HeavensDoor$targetIsTooClose(mob, target)) {
             ci.cancel();
         }
 

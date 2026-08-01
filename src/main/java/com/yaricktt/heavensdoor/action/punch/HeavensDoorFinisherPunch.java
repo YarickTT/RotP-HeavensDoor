@@ -78,7 +78,7 @@ public class HeavensDoorFinisherPunch extends StandEntityHeavyAttack {
         }
         if (!stand.level.isClientSide) {
             IStandPower userPower = stand.getUserPower();
-            Objects.requireNonNull(userPower).getResolveCounter().addResolveValue(userPower.getMaxResolve() * 0.008f, userPower.getUser());
+            Objects.requireNonNull(userPower).getResolveCounter().addResolveValue(100, userPower.getUser());
         }
         return super.punchEntity(stand, target, dmgSource)
                 .addKnockback(0.05F + stand.getLastHeavyFinisherValue())
